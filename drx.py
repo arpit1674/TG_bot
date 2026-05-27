@@ -54,8 +54,6 @@ def help_cmd(m):
 
 @bot.message_handler(commands=['genkey'])
 def genkey(m):
-    if str(m.from_user.id) != str(config['admin']):
-        return bot.reply_to(m, "❌ Admin only command.")
     
     args = m.text.split()
     if len(args) < 2: return bot.reply_to(m, "Usage: /genkey 1h, 1d, 1w")
